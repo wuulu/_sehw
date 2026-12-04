@@ -1,9 +1,5 @@
 # lean-minilib 閱讀筆記
 
-來源：`C:\Users\yulu9\vscode\_sehw\lean-minilib\lean-minilib`
-
-我讀了 `lean-minilib` 的 README、公理清單（`doc/axioms.md`）、公理稽核腳本（`scripts/AxiomAudit.lean`），以及 `Minilib/Logic.lean`、`Minilib/Real.lean`、`Examples/` 等原始碼。以下是我理解的重點。
-
 ## 這是什麼
 
 一個**不依賴 Mathlib、只用 Lean core** 的「小型數學函式庫」，約 1,200 個宣告、13,000 行左右，涵蓋邏輯、數論、代數、實分析、拓撲、機率、複變等領域。招牌定理包含算術基本定理、Cantor 定理、Riemann 積分與微積分基本定理、代數基本定理、Basel 問題 `Σ 1/n² = π²/6`、中央極限定理等。
