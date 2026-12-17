@@ -4,7 +4,8 @@
 
 ## 開啟網站
 
-**直接點選：[開啟期末統整網站](./index.html)**
+https://wuulu.github.io/sefinal/#course
+
 
 這是一個純靜態單頁網站，不需要安裝任何套件，也不需要伺服器。用瀏覽器開啟 `index.html` 即可看到完整內容。
 
@@ -55,3 +56,4 @@ python -m http.server 8000
 ## 技術
 
 HTML5、CSS3（CSS 變數、Grid / Flexbox、漸層、動畫、media query）、原生 JavaScript（IntersectionObserver、資料篩選、計數動畫）。沒有任何外部套件與依賴。
+
