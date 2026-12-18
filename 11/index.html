@@ -139,7 +139,32 @@
   .tag { font-size: 11px; padding: 4px 9px; border-radius: 7px; background: rgba(124,156,255,.12); color: #aebfff; border: 1px solid rgba(124,156,255,.18); }
   .tag.green { background: rgba(72,229,194,.1); color: #8df0dc; border-color: rgba(72,229,194,.18); }
   .tag.pink { background: rgba(255,158,196,.1); color: #ffbcd6; border-color: rgba(255,158,196,.18); }
-  .card .foot { margin-top: 16px; font-size: 12px; color: var(--accent-2); font-weight: 600; }
+  .card .foot { margin-top: 16px; font-size: 12px; color: var(--accent-2); font-weight: 600; display:flex; justify-content:space-between; align-items:center; gap:10px; }
+  .card { cursor: pointer; }
+  .card .more { color: #b9c8ff; font-size: 12px; white-space: nowrap; opacity: .9; }
+  .card:hover .more { text-decoration: underline; }
+
+  /* Modal */
+  .modal { position: fixed; inset: 0; z-index: 100; display: none; }
+  .modal.show { display: block; }
+  .modal-backdrop { position: absolute; inset: 0; background: rgba(5,8,16,.72); backdrop-filter: blur(6px); }
+  .modal-panel {
+    position: relative; width: min(860px, 92vw); max-height: 86vh; overflow: auto;
+    margin: 6vh auto 0; background: #11182a; border: 1px solid var(--line);
+    border-radius: 22px; box-shadow: var(--shadow); padding: 28px;
+  }
+  .modal-close {
+    position: sticky; top: 0; float: right; margin-left: 10px;
+    width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--line);
+    background: rgba(255,255,255,.06); color: var(--text); font-size: 20px; cursor: pointer;
+  }
+  .modal-close:hover { background: rgba(255,255,255,.12); }
+  .modal-kicker { color: var(--accent-2); font-size: 12px; font-weight: 700; letter-spacing: 1.5px; }
+  .modal-title { font-size: clamp(26px,4vw,36px); margin: 8px 0 10px; line-height: 1.2; padding-right: 30px; }
+  .modal-desc { color: #cfd7ee; font-size: 15px; margin-bottom: 18px; }
+  .modal-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; color: #08101f; background: var(--accent-2); text-decoration: none; padding: 9px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; }
+  .modal-link.secondary { background: var(--card); color: var(--text); border: 1px solid var(--line); }
+  .modal-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 
   .note-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
   @media (max-width: 900px) { .note-grid { grid-template-columns: 1fr; } }
@@ -237,82 +262,82 @@
         <button class="filter" data-filter="doc">文件 / 研究</button>
       </div>
       <div class="grid" id="projectGrid">
-        <article class="card" data-cat="tool">
+        <article class="card" data-cat="tool" data-id="01">
           <div class="num">01</div>
           <h3>minicurl</h3>
           <p>只用 Node.js 標準庫實作的輕量 curl。支援 HTTP/HTTPS、自訂方法與標頭、請求 body、3xx 重新導向、TLS 跳過驗證、Content-Length 與 chunked 傳輸。</p>
           <div class="tags"><span class="tag">Node.js</span><span class="tag">HTTP/HTTPS</span><span class="tag green">零依賴</span></div>
-          <div class="foot">_sehw/01/README.md</div>
+          <div class="foot"><span>_sehw/01/README.md</span><span class="more">查看詳情 →</span></div>
         </article>
-        <article class="card" data-cat="backend">
+        <article class="card" data-cat="backend" data-id="02">
           <div class="num">02</div>
           <h3>大學選課系統</h3>
           <p>Node.js HTTP 伺服器搭配 JSON 資料庫，實作管理員、教師、學生三種角色。涵蓋選退課、成績、出缺席、公告與 Bearer Token 權限控管。</p>
           <div class="tags"><span class="tag">Node.js</span><span class="tag">REST API</span><span class="tag pink">RBAC</span></div>
-          <div class="foot">_sehw/02/README.md</div>
+          <div class="foot"><span>_sehw/02/README.md</span><span class="more">查看詳情 →</span></div>
         </article>
-        <article class="card" data-cat="frontend">
+        <article class="card" data-cat="frontend" data-id="03">
           <div class="num">03</div>
           <h3>wuulu 記帳</h3>
           <p>純前端個人記帳工具，資料存於瀏覽器 localStorage。包含總覽、交易 CRUD、預算追蹤、報表、帳戶管理、深色主題與 CSV 匯出。</p>
           <div class="tags"><span class="tag">HTML/CSS/JS</span><span class="tag green">localStorage</span><span class="tag">CSV</span></div>
-          <div class="foot">_sehw/03/README.md</div>
+          <div class="foot"><span>_sehw/03/README.md</span><span class="more">查看詳情 →</span></div>
         </article>
-        <article class="card" data-cat="frontend">
+        <article class="card" data-cat="frontend" data-id="06">
           <div class="num">06</div>
           <h3>大型前端應用</h3>
           <p>具備完整 app.js、style.css 與 index.html 的前端專案，收納大量互動邏輯與樣式，是從小型工具邁向完整介面設計的練習。</p>
           <div class="tags"><span class="tag">JavaScript</span><span class="tag">CSS</span><span class="tag green">UI</span></div>
-          <div class="foot">_sehw/06/</div>
+          <div class="foot"><span>_sehw/06/</span><span class="more">查看詳情 →</span></div>
         </article>
-        <article class="card" data-cat="backend">
+        <article class="card" data-cat="backend" data-id="08">
           <div class="num">08</div>
           <h3>時光二手交易平台</h3>
           <p>以 Node.js 打造的二手交易網站，提供商品展示、圖片素材與交易流程的後端服務，進一步練習伺服器與前端的整合。</p>
           <div class="tags"><span class="tag">Node.js</span><span class="tag">HTTP Server</span><span class="tag pink">電商</span></div>
-          <div class="foot">_sehw/08/package.json</div>
+          <div class="foot"><span>_sehw/08/package.json</span><span class="more">查看詳情 →</span></div>
         </article>
-        <article class="card" data-cat="frontend">
+        <article class="card" data-cat="frontend" data-id="09">
           <div class="num">09</div>
           <h3>抽籤系統 Lucky Draw</h3>
           <p>部署於 Cloudflare Workers 的線上抽籤網站。多人名單輸入、1–50 人不重複中獎、動畫與彩帶、歷史紀錄、撤銷與 CSV 匯出，資料全存 localStorage。</p>
           <div class="tags"><span class="tag">Cloudflare Workers</span><span class="tag green">Fisher-Yates</span><span class="tag">Web Crypto</span></div>
-          <div class="foot">_sehw/09/README.md</div>
+          <div class="foot"><span>_sehw/09/README.md</span><span class="more">查看詳情 →</span></div>
         </article>
-        <article class="card" data-cat="tool">
+        <article class="card" data-cat="tool" data-id="10">
           <div class="num">10</div>
           <h3>wuuluhw10 抽籤套件</h3>
           <p>把抽籤系統封裝成 npm 套件，同時提供 CommonJS 與 ES Modules API、CLI 啟動器，以及 node:test 單元測試，完成從網站到函式庫的抽象。</p>
           <div class="tags"><span class="tag">npm</span><span class="tag">CLI</span><span class="tag green">node:test</span></div>
-          <div class="foot">_sehw/10/README.md</div>
+          <div class="foot"><span>_sehw/10/README.md</span><span class="more">查看詳情 →</span></div>
         </article>
-        <article class="card" data-cat="doc">
+        <article class="card" data-cat="doc" data-id="11">
           <div class="num">11</div>
           <h3>抽籤系統案件解說報告</h3>
           <p>完整拆解抽籤網站：架構流程、檔案職責、公平亂數與無偏差取樣、狀態驗證、動畫與 CSV 實作細節，以及三種部署方式與工具清單。</p>
           <div class="tags"><span class="tag pink">技術文件</span><span class="tag">系統架構</span><span class="tag">部署</span></div>
-          <div class="foot">_sehw/11/README.md</div>
+          <div class="foot"><span>_sehw/11/README.md</span><span class="more">查看詳情 →</span></div>
         </article>
-        <article class="card" data-cat="doc">
+        <article class="card" data-cat="doc" data-id="12">
           <div class="num">12</div>
           <h3>Agent 系統設計筆記</h3>
           <p>從 100 行 Agent loop 到生產系統：Tools 與 Context、Memory 與 Reasoning、Orchestration、HITL 人機協作、沙箱隔離、Prompt Injection 防護、Observability 與 Evals。</p>
           <div class="tags"><span class="tag pink">AI Agent</span><span class="tag">HITL</span><span class="tag">Evals</span></div>
-          <div class="foot">_sehw/12/README.md</div>
+          <div class="foot"><span>_sehw/12/README.md</span><span class="more">查看詳情 →</span></div>
         </article>
-        <article class="card" data-cat="doc">
+        <article class="card" data-cat="doc" data-id="13">
           <div class="num">13</div>
           <h3>Lean 定理證明筆記</h3>
           <p>解釋 Curry-Howard 對應、proof 即 term、kernel 檢查、不能用 sorry、公理稽核，以及 lean-minilib 如何不依賴 Mathlib 建立可驗證的數學函式庫。</p>
           <div class="tags"><span class="tag pink">Lean</span><span class="tag">形式化驗證</span><span class="tag green">公理稽核</span></div>
-          <div class="foot">_sehw/13/README.md</div>
+          <div class="foot"><span>_sehw/13/README.md</span><span class="more">查看詳情 →</span></div>
         </article>
-        <article class="card" data-cat="tool">
+        <article class="card" data-cat="tool" data-id="lm">
           <div class="num">＋</div>
           <h3>lean-minilib</h3>
           <p>僅使用 Lean core 打造的小型數學函式庫，涵蓋邏輯、數論、代數、集合、拓撲等。以 scripts/AxiomAudit.lean 檢查每個定理的公理依賴。</p>
           <div class="tags"><span class="tag">Lean core</span><span class="tag green">無 Mathlib</span><span class="tag">CI 稽核</span></div>
-          <div class="foot">_sehw/lean-minilib/</div>
+          <div class="foot"><span>_sehw/lean-minilib/</span><span class="more">查看詳情 →</span></div>
         </article>
       </div>
     </div>
@@ -408,6 +433,16 @@
   </div>
 </footer>
 
+
+<div class="modal" id="detailModal" aria-hidden="true">
+  <div class="modal-backdrop" id="modalBackdrop"></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" aria-label="關閉">×</button>
+    <div class="modal-kicker" id="modalKicker"></div>
+    <h2 class="modal-title" id="modalTitle"></h2>
+    <p class="modal-desc" id="modalDesc"></p>
+  </div>
+</div>
 <button id="top" aria-label="回到頂部">↑</button>
 
 <script>
@@ -453,6 +488,52 @@
   const topBtn = document.getElementById('top');
   window.addEventListener('scroll', () => topBtn.classList.toggle('show', window.scrollY > 400));
   topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  const detailData = {
+    "01": { title: "minicurl", cat: "工具 / 套件", desc: "用 Node.js 標準庫做一個輕量級 curl，支援 HTTP/HTTPS、各種請求方法、自訂標頭與 body、重新導向、下載檔案與 TLS 跳過驗證，用來理解 HTTP 請求的底層運作。" },
+    "02": { title: "大學選課系統", cat: "後端 / API", desc: "以 Node.js HTTP 伺服器搭配 JSON 資料庫製作的選課系統，分為管理員、教師、學生三種角色，透過 Bearer Token 控管權限，並提供選課、成績、出缺席與公告等功能。" },
+    "03": { title: "wuulu 記帳", cat: "前端應用", desc: "純前端個人記帳工具，資料保存在瀏覽器 localStorage，包含資產總覽、收入支出紀錄、預算追蹤、報表、帳戶管理、深色主題與 CSV 匯出。" },
+    "06": { title: "大型前端應用", cat: "前端應用", desc: "完整的 HTML、CSS、JavaScript 前端專案，練習大型介面的版面配置、樣式組織與互動邏輯。" },
+    "08": { title: "二手交易平台", cat: "後端 / API", desc: "以 Node.js 製作的二手交易平台後端，練習 HTTP 伺服器、商品資料、訊息與交易平台的基本架構。" },
+    "09": { title: "抽籤系統 Lucky Draw", cat: "前端應用", desc: "部署在 Cloudflare Workers 的線上抽籤網站，可輸入多人名單、設定抽獎人數、避免重複中獎，並用 Web Crypto 與 Fisher-Yates 洗牌維持公平性。" },
+    "10": { title: "wuuluhw10 抽籤套件", cat: "工具 / 套件", desc: "把抽籤邏輯封裝成 npm 套件，同時提供 CommonJS、ES Modules 與 CLI 使用方式，並用 node:test 進行單元測試。" },
+    "11": { title: "抽籤系統技術報告", cat: "文件 / 研究", desc: "說明抽籤系統的架構、檔案職責、公平性設計、歷史紀錄與部署流程的技術文件。" },
+    "12": { title: "Agent 系統設計筆記", cat: "文件 / 研究", desc: "整理 Agent 的迴圈、工具、記憶、推理、多代理協作、人機協作、Prompt Injection 防護、Observability 與 Evals 等設計主題。" },
+    "13": { title: "Lean 定理證明筆記", cat: "文件 / 研究", desc: "說明 Lean 如何把命題與證明變成可被核心檢查的程式，介紹 Curry-Howard 對應、kernel、禁用 sorry 與公理稽核。" },
+    "lm": { title: "lean-minilib", cat: "工具 / 套件", desc: "只用 Lean core 建立的小型數學函式庫，涵蓋邏輯、數論、代數、群論與計數，不依賴 Mathlib，並用腳本稽核公理依賴。" }
+  };
+
+  const modal = document.getElementById('detailModal');
+  const modalKicker = document.getElementById('modalKicker');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalDesc = document.getElementById('modalDesc');
+  function openDetail(id) {
+    const d = detailData[id];
+    if (!d) return;
+    modalKicker.textContent = d.cat + ' / ' + id.toUpperCase();
+    modalTitle.textContent = d.title;
+    modalDesc.textContent = d.desc;
+    modal.classList.add('show');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeDetail() {
+    modal.classList.remove('show');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('#projectGrid .card').forEach(card => {
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('role', 'button');
+    card.addEventListener('click', () => openDetail(card.dataset.id));
+    card.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDetail(card.dataset.id); }
+    });
+  });
+  document.getElementById('modalClose').addEventListener('click', closeDetail);
+  document.getElementById('modalBackdrop').addEventListener('click', closeDetail);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('show')) closeDetail(); });
+
 </script>
 </body>
 </html>
