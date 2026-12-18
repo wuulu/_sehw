@@ -7,8 +7,6 @@
 https://wuulu.github.io/sefinal/#course
 
 
-這是一個純靜態單頁網站，不需要安裝任何套件，也不需要伺服器。用瀏覽器開啟 `index.html` 即可看到完整內容。
-
 若想用本機伺服器預覽，可在這個資料夾執行：
 
 ```bash
